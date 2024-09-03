@@ -19,11 +19,12 @@ Non-functional:
 1. As a service provider, I want to routinely remove outdated challenges in order to prevent clutter.
 1. As a service provider, I want to be able to configure timeout on the application's email features as this may differ between use cases.
 1. As a service provider, I want to be able to configure how long challenges are valid for.
+1. As a service provider, I want challenge-response items to be stored in memory to reduce unnecessary clutter in prod.
 
 Constraints:
 
 1. Python programming language.
-1. FastAPI, Pydantic, and SQLAlchemy for user interface.
+1. FastAPI and Pydantic for user interface.
 1. smtplib with TLS for email.
 
 ### Use Case
