@@ -62,4 +62,90 @@ Extension 2: Invalid response
 
 ## Design
 
+### UML
+
 ![Latest UML](https://github.com/mwhicks-dev/authmail/blob/main/docs/uml.png?raw=true)
+
+### API
+
+## Create Challenge
+
+HTTP method: `POST`
+
+Endpoint path: `/authmail/1/challenge/`
+
+Content type: `application/json`
+
+Authorization: None
+
+Input data:
+
+```json
+{
+  "email": "some@email.address"
+}
+```
+
+Output data:
+
+```json
+{
+  "challenge_id": "00000000-0000-0000-0000-000000000000"
+}
+```
+
+## Submit Response
+
+HTTP Method: `POST`
+
+Endpoint path: `/authmail/1/response/`
+
+Content type: `application/json`
+
+Authorization: None
+
+Input data:
+
+```json
+{
+  "challenge_id": "00000000-0000-0000-0000-000000000000",
+  "email": "some@email.address",
+  "response": "string response as sent to email address"
+}
+```
+
+Output data: `null`
+
+## Send Email from Verified Source
+
+HTTP Method: `POST`
+
+Endpoint path: `/authmail/1/msg/`
+
+Content type: `application/json`
+
+Authorization: Pass the `access_token` returned from the PyAcct [Create Session](https://github.com/mwhicks-dev/pyacct/wiki/PyAcct-API-v2#create-session) endpoint as the header `token`:
+
+```bash
+-H 'token: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+```
+
+Input data:
+
+```json
+{
+  "sender" : "some@email.address",
+  "recipients" : [
+    "some@email.address",
+    "another@email.address",
+    "different@email.address"
+  ],
+  "body" : "some_email_content"
+}
+```
+
+Output data: `null`
+
+## Dependencies
+
+This service is going to depend directly on an instance of `PyAcct` to send an email. The authorization workflow, however, stands on its own.
