@@ -59,3 +59,7 @@ Extension 1: No such challenge
 Extension 2: Invalid response
 1. User interface is executed an existing challenge ID/email address pair but without correct response
 1. A 400/Bad Request response is provided explaining that the challenge must be resubmitted
+
+## Design
+
+![Latest UML](https://github.com/mwhicks-dev/authmail/blob/main/docs/uml.png?raw=true)
